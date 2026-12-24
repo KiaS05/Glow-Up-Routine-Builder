@@ -33,4 +33,5 @@ This project was built to practice and demonstrate core Python fundamentals:
 
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/KiaS05/Glow-Up-Routine-Builder.git](https://github.com/KiaS05/Glow-Up-Routine-Builder.git)
+   git clone https://github.com/KiaS05/Glow-Up-Routine-Builder.git
+   ```

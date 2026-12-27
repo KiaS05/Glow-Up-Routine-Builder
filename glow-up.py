@@ -32,7 +32,7 @@ def check_conflicts(products,conflicts):
         found_conflict = True
   if not found_conflict:
      print("Your routine looks safe and glowy!")
-skin_types = ["oily", "dry", "combination", "sensitive"]
+skin_types = ["oily", "dry", "combination", "sensitive", "acne-prone"]
 def suggest_routine(skin_types):
     print("Select your skin type:")
     for i, skintype in enumerate(skin_types, 1):
@@ -51,13 +51,15 @@ def suggest_routine(skin_types):
                 print("1. Gentle cleanser\n2. Balancing toner\n3. Lightweight moisturizer\n4. Sunscreen")
             elif selected_skin_type == "sensitive":
                 print("1. Gentle cleanser\n2. Soothing toner\n3. Fragrance-free moisturizer\n4. Sunscreen")
+            elif selected_skin_type == "acne-prone":
+                print("1. Salicilic acid cleanser\n2. Oil-free moisturizer\n3. Spot treatment\n4. Sunscreen")
         else:
             print("Invalid choice, please select a valid number.")
     except ValueError:
         print("Invalid input. Please enter a number.")
 def main():
     while True:
-        print("\nGlow-Up Routine Manager")
+        print("Glow-Up Routine Manager")
         print("1. Add a product")
         print("2. Display products")
         print("3. Check for conflicts")

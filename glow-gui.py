@@ -6,12 +6,13 @@ conflicts = { "retinol": ["vitamin c", "benzoyl peroxide", "aha", "bha"] ,
              "benzoyl peroxide": ["retinol", "vitamin c", "aha", "bha"],
              "aha": ["retinol", "vitamin c", "benzoyl peroxide", "bha"],
              "bha": ["retinol", "vitamin c", "benzoyl peroxide", "aha"]  }
-skin_types = ["oily", "dry", "combination", "sensitive"]
+skin_types = ["oily", "dry", "combination", "sensitive", "acne-prone"]
 root = tk.Tk()
+root.iconphoto(False, tk.PhotoImage(file='glow-up.png'))
 root.title("Glow Up Routine Builder")
 root.geometry("420x500")
 root.configure(bg="#f8c8dc")
-tk.Label(root, text="Glow Up Routine Builder", font=("Courier", 14, "bold"), bg="#f8c8dc", fg="#5c2d50").pack(pady=20)
+tk.Label(root, text="Glow Up Routine Builder", font=("Courier", 20, "bold"), bg="#f8c8dc", fg="#5c2d50").pack(pady=20)
 def gui_display_products():
      if not products:
         messagebox.showinfo("Beauty Bag", "Your beauty bag is empty!")
@@ -52,12 +53,12 @@ def gui_add_product():
     products.append(product)
     messagebox.showinfo("Add Product", f"Product '{name}' added successfully!")
 def gui_suggest_routine():
-    skin_type = tk.simpledialog.askstring("Suggest Routine", "Enter your skin type (oily, dry, combination, sensitive):")
+    skin_type = tk.simpledialog.askstring("Suggest Routine", "Enter your skin type (oily, dry, combination, sensitive, acne-prone):")
     if not skin_type:
         return
     skin_type = skin_type.strip().lower()
     if skin_type not in skin_types:
-        messagebox.showerror("Error", "Invalid skin type. Please enter one of the following: oily, dry, combination, sensitive.")
+        messagebox.showerror("Error", "Invalid skin type. Please enter one of the following: oily, dry, combination, sensitive, acne-prone.")
         return
     routine = ""
     if skin_type == "oily":
@@ -68,9 +69,11 @@ def gui_suggest_routine():
         routine = "1. Gentle cleanser\n2. Balancing toner\n3. Lightweight moisturizer\n4. Sunscreen"
     elif skin_type == "sensitive":
         routine = "1. Gentle cleanser\n2. Soothing toner\n3. Fragrance-free moisturizer\n4. Sunscreen"
+    elif skin_type == "acne-prone":
+        routine = "1. Salicilic acid cleanser\n2. Oil-free moisturizer\n3. Spot treatment\n4. Sunscreen"
     messagebox.showinfo("Suggested Routine", f"Suggested routine for {skin_type} skin:\n{routine}")
-tk.Button(root, text="Add Product", width=25, bg="white", fg="#5c2d50", font=("Courier", 11), command=gui_add_product).pack(pady=8)
-tk.Button(root, text="Display Products", width=25, bg="white", fg="#5c2d50", font=("Courier", 11), command=gui_display_products).pack(pady=8)
-tk.Button(root, text="Check Conflicts", width=25, bg="white", fg="#5c2d50", font=("Courier", 11), command=gui_check_conflicts).pack(pady=8)
-tk.Button(root, text="Suggest Routine", width=25, bg="white", fg="#5c2d50", font=("Courier", 11), command=gui_suggest_routine).pack(pady=8)
+tk.Button(root, text="Add Product", width=25, bg="white", fg="#5c2d50", font=("Courier", 14), command=gui_add_product).pack(pady=10)
+tk.Button(root, text="Display Products", width=25, bg="white", fg="#5c2d50", font=("Courier", 14), command=gui_display_products).pack(pady=10)
+tk.Button(root, text="Check Conflicts", width=25, bg="white", fg="#5c2d50", font=("Courier", 14), command=gui_check_conflicts).pack(pady=10)
+tk.Button(root, text="Suggest Routine", width=25, bg="white", fg="#5c2d50", font=("Courier", 14), command=gui_suggest_routine).pack(pady=10)
 root.mainloop()

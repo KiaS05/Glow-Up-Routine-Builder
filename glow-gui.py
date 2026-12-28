@@ -8,7 +8,7 @@ conflicts = { "retinol": ["vitamin c", "benzoyl peroxide", "aha", "bha"] ,
              "bha": ["retinol", "vitamin c", "benzoyl peroxide", "aha"]  }
 skin_types = ["oily", "dry", "combination", "sensitive", "acne-prone"]
 root = tk.Tk()
-root.iconphoto(False, tk.PhotoImage(file='glow-up.png'))
+root.iconphoto(False, tk.PhotoImage(image='glow-up.png'))
 root.title("Glow Up Routine Builder")
 root.geometry("420x500")
 root.configure(bg="#f8c8dc")

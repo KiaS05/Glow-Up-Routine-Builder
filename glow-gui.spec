@@ -5,7 +5,7 @@ a = Analysis(
     ['glow-gui.py'],
     pathex=[],
     binaries=[],
-    datas=[],
+    datas=[('glow-up.png', '.')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

@@ -1,5 +1,14 @@
 import tkinter as tk
 from tkinter import messagebox, simpledialog
+import os
+import sys
+
+def resource_path(relative_path):
+    try:
+        base_path = sys._MEIPASS  # όταν τρέχει ως .exe
+    except Exception:
+        base_path = os.path.abspath(".")  # όταν τρέχει ως .py
+    return os.path.join(base_path, relative_path)
 products = []
 conflicts = { "retinol": ["vitamin c", "benzoyl peroxide", "aha", "bha"] ,
              "vitamin c": ["retinol", "benzoyl peroxide", "aha", "bha"],
@@ -8,7 +17,7 @@ conflicts = { "retinol": ["vitamin c", "benzoyl peroxide", "aha", "bha"] ,
              "bha": ["retinol", "vitamin c", "benzoyl peroxide", "aha"]  }
 skin_types = ["oily", "dry", "combination", "sensitive", "acne-prone"]
 root = tk.Tk()
-root.iconphoto(False, tk.PhotoImage(image='glow-up.ico'))
+root.iconphoto(False, tk.PhotoImage(image=resource_path('glow-up.png')))
 root.title("Glow Up Routine Builder")
 root.geometry("420x500")
 root.configure(bg="#f8c8dc")
